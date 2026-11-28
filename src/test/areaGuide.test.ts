@@ -90,4 +90,41 @@ describe("Area guide IT/EN pages", () => {
     expect(home.body).toContain('href="/esperienze-dintorni"');
     expect(home.body).toContain('href="/en/things-to-do-near-gizzeria"');
   });
+
+  it("lists the four places on the static homepage with anchor links to the guide", () => {
+    const home = renderStaticPage("/");
+    for (const place of areaGuideContent.it.places) {
+      expect(home.body).toContain(place.name);
+      expect(home.body).toContain(`href="/esperienze-dintorni#${place.id}"`);
+      expect(home.body).toContain(place.roadDistance);
+    }
+  });
+
+  it("places the area section right after the sea section in the homepage flow", () => {
+    const source = readFileSync("src/pages/Index.tsx", "utf8");
+    const area = source.indexOf("<ExploreAreaSection />");
+    expect(area).toBeGreaterThan(source.indexOf("<MareSection />"));
+    expect(area).toBeLessThan(source.indexOf("<EsperienzeSection />"));
+  });
+
+  it("exposes the area guide in the navigation in both languages", () => {
+    const navbar = readFileSync("src/components/Navbar.tsx", "utf8");
+    expect(navbar).toContain('href: "/#dintorni"');
+    expect(navbar).toContain('t("nav.area")');
+    for (const locale of ["it", "en"] as const) {
+      const nav = JSON.parse(readFileSync(`src/locales/${locale}.json`, "utf8")).nav;
+      expect(typeof nav.area).toBe("string");
+      expect(nav.area.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it("renders the homepage area section with the guide CTA and no invented claims", () => {
+    const source = readFileSync("src/components/ExploreAreaSection.tsx", "utf8");
+    expect(source).toContain('id="dintorni"');
+    expect(source).toContain("guide.path");
+    expect(source).toContain("place.paragraphs[0]");
+    for (const banned of ["tappe", "genuine", "mature trees", "best", "guaranteed"]) {
+      expect(source.toLowerCase()).not.toContain(banned);
+    }
+  });
 });

@@ -42,13 +42,13 @@ const Index = () => {
         <HeroSection />
         <VillaSection />
         <MareSection />
+        <ExploreAreaSection />
         <EsperienzeSection />
         <AmbientiSection />
         <ServiziSection />
         <GalleriaSection />
         <CalabriaSection />
         <PosizioneSection />
-        <ExploreAreaSection />
         <RecensioniHighlight />
         <DisponibilitaSection />
         <FaqSection />

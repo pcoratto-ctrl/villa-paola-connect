@@ -15,7 +15,7 @@ const Navbar = () => {
     { label: t("nav.sea"), href: "/#mare" },
     { label: t("nav.experiences"), href: "/#esperienze" },
     { label: t("nav.gallery"), href: "/#galleria" },
-    { label: t("nav.location"), href: "/#posizione" },
+    { label: t("nav.location"), href: "/#posizione", sub: { label: t("nav.area"), href: "/#dintorni" } },
   ];
 
   return (
