@@ -1,4 +1,5 @@
 # SEO corrections
+- [x] Meta refresh immediato aggiunto soltanto su `/it` e `/it/`; 28 test superati, HTML generato provato nel browser verso la home pubblica (HTTP 200, nessun meta refresh), build OK; verifica dei nuovi percorsi sull’hosting dopo pubblicazione.
 - [x] Correggere solo la home `/en/`: lingua inglese, robots indexable, canonico proprio; 32 test e verifica browser, senza pubblicazione.
 - [x] Guida dintorni IT/EN (`/esperienze-dintorni`, `/en/things-to-do-near-gizzeria`) con Terme Caronte, Fiumefreddo Bruzio (nota proprietario), Cantine Benvenuto e kitesurf Gizzeria, mappa illustrativa, distanze stradali OSRM, collegamento da home/footer/landing EN e static HTML (solo anteprima).
 - [x] Anteprima GettingHere: due mappe sempre visibili, comandi indipendenti, spazio pieno in homepage; 34 test e dieci verifiche desktop/mobile, nessun deploy.

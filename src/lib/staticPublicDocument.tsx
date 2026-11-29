@@ -15,7 +15,7 @@ const legacyPages = {
 } as const;
 const internalPaths = ["/admin", "/admin/login", "/admin/operatori", "/calendario", "/calendario/login", "/reset-password"];
 const legalPaths = ["/privacy-policy", "/cookie-policy", "/termini-condizioni"];
-const legacyHomeRedirects = ["/it/home"];
+const legacyHomeRedirects = ["/it/home", "/it", "/it/"];
 const areaGuidePaths = Object.values(areaGuideContent).map(c => c.path);
 export const staticPaths = ["/", "/en/", ...legacyHomeRedirects, ...Object.values(publicVillaContent).map(c => c.path), ...Object.values(englishVillaTopics).map(c => c.path), ...areaGuidePaths, ...Object.keys(legacyPages), ...internalPaths, ...legalPaths];
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] ?? c));
