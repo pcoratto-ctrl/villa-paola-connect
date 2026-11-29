@@ -36,6 +36,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/en/" element={<Index locale="en" />} />
           <Route path="/it/home" element={<Navigate to="/" replace />} />
           <Route path="/villa-sul-mare-calabria" element={<InternationalVilla locale="it" />} />
           <Route path="/en/beachfront-villa-calabria" element={<InternationalVilla locale="en" />} />

@@ -1,4 +1,5 @@
 # Project conventions
+- The English homepage `/en/` reuses Index with a fixed English locale and has its own indexable static document and self-canonical; other homepage URLs retain their existing behavior.
 - English topic pages share the public article and static renderer through a topic catalog; only genuinely equivalent localized pages receive hreflang, preventing unrelated pages from being paired.
 - English opening-photo availability links use a shared SSR-safe component so React and static public HTML keep the same accessible request action.
 - Public routes own their canonical URL and localized metadata through react-helmet-async; index.html retains sitewide social fallbacks but no static canonical, preventing duplicate route canonicals.

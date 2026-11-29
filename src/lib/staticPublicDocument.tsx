@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import PublicVillaArticle from "../components/PublicVillaArticle";
 import { publicVillaContent, publicAlternates, SITE_ORIGIN, villaStructuredData, type PublicLocale } from "./publicVillaContent";
 import it from "../locales/it.json";
+import en from "../locales/en.json";
 import { englishDiscoveryLinks, englishVillaTopics, type EnglishVillaTopic } from "./englishVillaTopics";
 import GettingHere from "../components/GettingHere";
 import AreaGuideArticle from "../components/AreaGuideArticle";
@@ -16,10 +17,18 @@ const internalPaths = ["/admin", "/admin/login", "/admin/operatori", "/calendari
 const legalPaths = ["/privacy-policy", "/cookie-policy", "/termini-condizioni"];
 const legacyHomeRedirects = ["/it/home"];
 const areaGuidePaths = Object.values(areaGuideContent).map(c => c.path);
-export const staticPaths = ["/", ...legacyHomeRedirects, ...Object.values(publicVillaContent).map(c => c.path), ...Object.values(englishVillaTopics).map(c => c.path), ...areaGuidePaths, ...Object.keys(legacyPages), ...internalPaths, ...legalPaths];
+export const staticPaths = ["/", "/en/", ...legacyHomeRedirects, ...Object.values(publicVillaContent).map(c => c.path), ...Object.values(englishVillaTopics).map(c => c.path), ...areaGuidePaths, ...Object.keys(legacyPages), ...internalPaths, ...legalPaths];
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] ?? c));
 
 export function renderStaticPage(path: string) {
+  if (path === "/en/") {
+    const canonical = `${SITE_ORIGIN}/en/`;
+    const head = `<title>${escape(en.index.title)}</title><meta data-rh="true" name="description" content="${escape(en.index.description)}"><meta data-rh="true" name="robots" content="index,follow"><link data-rh="true" rel="canonical" href="${canonical}"><meta data-rh="true" property="og:title" content="${escape(en.index.title)}"><meta data-rh="true" property="og:description" content="${escape(en.index.description)}"><meta data-rh="true" property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(en.index.title)}"><meta name="twitter:description" content="${escape(en.index.description)}"><script data-rh="true" type="application/ld+json">${JSON.stringify({ ...villaStructuredData("en"), url: canonical, description: en.index.description })}</script>`;
+    const c = publicVillaContent.en;
+    const guide = areaGuideContent.en;
+    const body = renderToStaticMarkup(<main className="villa-section py-20"><div className="villa-container"><h1 className="font-display text-5xl">{en.hero.titleLine1} {en.hero.titleLine2}</h1><p>{en.hero.subtitle}</p><img src="/images/villa-paola-restyle/hero-giardino-mare-desktop.webp" alt={en.hero.imageAlt} width={2560} height={1920} /><h2>Villa Paola Caposuvero</h2><p>{c.intro}</p>{c.sections.slice(0, 4).map((s, index) => <section key={s.title}><h2>{s.title}</h2><p>{s.text}</p>{index === 3 && <GettingHere locale="en" />}</section>)}<section id="dintorni"><h2>Explore the area</h2><p>{guide.intro}</p><ul>{guide.places.map(place => <li key={place.id}><a href={`${guide.path}#${place.id}`}>{place.name}</a> · {place.category} · {place.roadDistance}</li>)}</ul><p><a href={guide.path}>Read the local guide</a></p></section><section id="disponibilita"><h2>{en.availability.titleStart} {en.availability.titleEmph}</h2><p>{en.availability.subtitle}</p><a href="https://wa.me/393355384250">WhatsApp</a></section><nav aria-label="Explore"><ul>{englishDiscoveryLinks.map(link => <li key={link.to}><a href={link.to}>{link.label}</a></li>)}</ul></nav></div></main>);
+    return { head, body, lang: "en" };
+  }
   if (legacyHomeRedirects.includes(path)) {
     const target = `${SITE_ORIGIN}/`;
     const title: string = it.index.title;
