@@ -1,5 +1,5 @@
 import { measurementAllowed, enquiryMeasurementProperties } from "@/lib/enquiryConsent";
-import { Phone, MapPin, Mail, MessageCircle, Facebook } from "lucide-react";
+import { Phone, MapPin, Mail, MessageCircle, Facebook, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import logoAsset from "@/assets/villa-paola-logo-footer.png.asset.json";
@@ -10,6 +10,7 @@ const EMAIL = "info@villapaolacaposuvero.it";
 const PHONE_NUMBER = "+393355384250";
 const WHATSAPP_URL = "https://wa.me/393355384250";
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61588044700058&sk=reviews";
+const INSTAGRAM_URL = "https://www.instagram.com/villapaolacaposuvero/";
 
 const Footer = () => {
   const { t, i18n } = useTranslation();
@@ -87,6 +88,10 @@ const Footer = () => {
               <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-white/60 text-sm hover:text-white transition-colors">
                 <Facebook className="w-4 h-4" strokeWidth={1.5} />
                 {t("footer.facebook")}
+              </a>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-white/60 text-sm hover:text-white transition-colors">
+                <Instagram className="w-4 h-4" strokeWidth={1.5} />
+                {t("footer.instagram")}
               </a>
               <div className="flex items-start gap-3 text-white/60 text-sm">
                 <MapPin className="w-4 h-4 flex-shrink-0 mt-0.5" strokeWidth={1.5} />
