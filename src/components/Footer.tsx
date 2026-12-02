@@ -73,7 +73,7 @@ const Footer = () => {
           <div>
             <p className="font-medium text-white/90 text-sm mb-4">{t("footer.contactsTitle")}</p>
             <div className="flex flex-col gap-3">
-              <a href={`tel:${PHONE_NUMBER}`} onClick={() => trackClick("call", "footer")} className="flex items-center gap-3 text-white/60 text-sm hover:text-white transition-colors">
+              <a href={`tel:${PHONE_NUMBER}`} onClick={async () => { trackClick("call", "footer"); if (await measurementAllowed()) window.__lovableEvents?.track?.("project.call_clicked", enquiryMeasurementProperties(i18n.language)); }} className="flex items-center gap-3 text-white/60 text-sm hover:text-white transition-colors">
                 <Phone className="w-4 h-4" strokeWidth={1.5} />
                 {t("footer.phone")}
               </a>

@@ -43,7 +43,7 @@ const ContattiSection = () => {
             <p className="font-display text-2xl text-foreground mb-2">{t("contact.callUs")}</p>
             <a
               href={`tel:${PHONE_NUMBER}`}
-              onClick={() => trackClick("call", "contatti")}
+              onClick={async () => { trackClick("call", "contatti"); if (await measurementAllowed()) window.__lovableEvents?.track?.("project.call_clicked", enquiryMeasurementProperties(i18n.language)); }}
               className="font-display text-3xl md:text-4xl text-primary hover:opacity-80 transition-opacity"
             >
               +39 335 538 4250

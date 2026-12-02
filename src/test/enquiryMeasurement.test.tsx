@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, cleanup, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import DisponibilitaSection from "../components/DisponibilitaSection";
+import ContattiSection from "../components/ContattiSection";
 import PublicVillaArticle from "../components/PublicVillaArticle";
 import i18n from "../i18n/i18n";
 import { measurementAllowed, setEnquiryMeasurementConsent, sanitizeEnquiryAttribution, enquiryMeasurementProperties } from "../lib/enquiryConsent";
@@ -59,6 +60,10 @@ describe("Consent and attribution", () => {
   });
   it("drops personal paths, unknown hosts and free-form campaign values", () => {
     expect(sanitizeEnquiryAttribution("https://villapaolacaposuvero.it/admin/person-name?utm_source=private@example.invalid&utm_campaign=person-name", "https://person-name.example.invalid/private")).toEqual({ landing_path: "/", referrer_host: "" });
+  });
+  it("keeps Instagram UTM campaigns, mobile referrers and /en/ or local guide landing paths", () => {
+    expect(sanitizeEnquiryAttribution("https://villapaolacaposuvero.it/en/?utm_source=instagram&utm_medium=social&utm_campaign=bio", "https://l.instagram.com/")).toEqual({ landing_path: "/en/", referrer_host: "l.instagram.com", utm_source: "instagram", utm_medium: "social", utm_campaign: "bio" });
+    expect(sanitizeEnquiryAttribution("https://villapaolacaposuvero.it/esperienze-dintorni?utm_source=instagram&utm_medium=social&utm_campaign=dintorni", "https://m.instagram.com/")).toEqual({ landing_path: "/esperienze-dintorni", referrer_host: "m.instagram.com", utm_source: "instagram", utm_medium: "social", utm_campaign: "dintorni" });
   });
 });
 describe("Actual enquiry handlers (delivery mocked; no live leads or emails)", () => {
@@ -128,5 +133,14 @@ describe("Actual enquiry handlers (delivery mocked; no live leads or emails)", (
   it("accepts saved-request acknowledgement even when email delivery is not confirmed", () => {
     expect(isLeadAcknowledgement(ack)).toBe(true);
     expect(isLeadAcknowledgement({ ...ack, id: "" })).toBe(false);
+  });
+  it("tracks phone call clicks with attribution only after opt-in", async () => {
+    const { container } = render(<ContattiSection />);
+    const phoneLink = container.querySelector('a[href^="tel:"]') as Element;
+    fireEvent.click(phoneLink); await Promise.resolve();
+    expect(track).not.toHaveBeenCalled();
+    setEnquiryMeasurementConsent(true);
+    fireEvent.click(phoneLink);
+    await waitFor(() => expect(track).toHaveBeenCalledWith("project.call_clicked", expect.objectContaining({ page_language: "en" })));
   });
 });

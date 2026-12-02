@@ -3,13 +3,13 @@ import { publicVillaContent } from "./publicVillaContent";
 import { englishVillaTopics } from "./englishVillaTopics";
 import { canTrack, readChoice, saveChoices, onConsentChange } from "./consent";
 
-const publicPaths = new Set(["/", ...Object.values(publicVillaContent).map(c => c.path), ...Object.values(englishVillaTopics).map(c => c.path), "/villa-accesso-diretto-spiaggia-calabria", "/casa-vacanze-gizzeria", "/villa-vicino-aeroporto-lamezia", "/villa-per-famiglie-calabria", "/villa-pet-friendly-calabria", "/vacanze-settembre-calabria"]);
+const publicPaths = new Set(["/", "/en", "/en/", "/esperienze-dintorni", "/en/things-to-do-near-gizzeria", ...Object.values(publicVillaContent).map(c => c.path), ...Object.values(englishVillaTopics).map(c => c.path), "/villa-accesso-diretto-spiaggia-calabria", "/casa-vacanze-gizzeria", "/villa-vicino-aeroporto-lamezia", "/villa-per-famiglie-calabria", "/villa-pet-friendly-calabria", "/vacanze-settembre-calabria"]);
 const utmValues = {
   utm_source: ["facebook", "instagram", "google", "bing", "newsletter"],
   utm_medium: ["social", "organic", "referral", "email", "cpc", "paid_social"],
-  utm_campaign: ["villa_paola", "villa-paola", "spring", "autumn", "summer"],
+  utm_campaign: ["villa_paola", "villa-paola", "spring", "autumn", "summer", "bio", "dintorni", "stories", "post", "reel"],
 } as const;
-const referrerHosts = new Set(["google.com", "google.it", "google.co.uk", "facebook.com", "l.facebook.com", "lm.facebook.com", "instagram.com", "l.instagram.com", "bing.com", "villapaolacaposuvero.it", "villa-paola-connect.lovable.app"]);
+const referrerHosts = new Set(["google.com", "google.it", "google.co.uk", "facebook.com", "l.facebook.com", "lm.facebook.com", "instagram.com", "l.instagram.com", "m.instagram.com", "lm.instagram.com", "bing.com", "villapaolacaposuvero.it", "villa-paola-connect.lovable.app"]);
 export interface EnquiryAttribution {
   landing_path: string;
   referrer_host: string;

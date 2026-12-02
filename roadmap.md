@@ -1,4 +1,5 @@
 # SEO corrections
+- [x] Collegamento al profilo Instagram nel footer IT/EN e tracciamento contatti (modulo, WhatsApp, telefonate) con attribuzione Instagram (UTM bio/dintorni/stories/post/reel e referrer mobili), subordinato al consenso analytics.
 - [x] Meta refresh immediato aggiunto soltanto su `/it` e `/it/`; 28 test superati, HTML generato provato nel browser verso la home pubblica (HTTP 200, nessun meta refresh), build OK; verifica dei nuovi percorsi sull’hosting dopo pubblicazione.
 - [x] Correggere solo la home `/en/`: lingua inglese, robots indexable, canonico proprio; 32 test e verifica browser, senza pubblicazione.
 - [x] Guida dintorni IT/EN (`/esperienze-dintorni`, `/en/things-to-do-near-gizzeria`) con Terme Caronte, Fiumefreddo Bruzio (nota proprietario), Cantine Benvenuto e kitesurf Gizzeria, mappa illustrativa, distanze stradali OSRM, collegamento da home/footer/landing EN e static HTML (solo anteprima).
